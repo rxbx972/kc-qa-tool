@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KC 파싱 품질 검증 도구</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1f2328; --mute:#6a737d; --line:#e3e3e0;
+          --pass:#1a7f37; --pass-bg:#dafbe1; --fail:#cf222e; --fail-bg:#ffebe9;
+          --rev:#9a6700; --rev-bg:#fff8c5; --rep:#bc4c00; --rep-bg:#fff1e5; --accent:#0969da; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:14px/1.5 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  main { max-width:1200px; margin:0 auto; padding:24px 16px 64px; }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  h1 { font-size:20px; margin:0; }
+  h2 { font-size:15px; margin:0; }
+  .who { color:var(--mute); display:flex; gap:10px; align-items:center; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  .drop { border:2px dashed var(--line); border-radius:10px; padding:22px; text-align:center; color:var(--mute); cursor:pointer; }
+  .drop.over { border-color:var(--accent); background:#f0f6ff; }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+  .spread { justify-content:space-between; }
+  button, .btn { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 16px; font-size:14px;
+                 cursor:pointer; text-decoration:none; display:inline-block; }
+  button:disabled { opacity:.45; cursor:default; }
+  .ghost { background:#fff; color:var(--ink); border:1px solid var(--line); padding:4px 10px; font-size:13px; }
+  .t-zip { background:#eef4ff; color:#1f4fa3; border-color:#cfe0fb; }
+  .t-sheet { background:#edf7ef; color:#1a6b33; border-color:#c6e6cf; }
+  .t-re { background:#fff6e5; color:#8a5300; border-color:#f2d9a6; }
+  .t-ledger { background:#f4f0fc; color:#5b3a99; border-color:#ddd0f3; }
+  .t-zip:hover, .t-sheet:hover, .t-re:hover, .t-ledger:hover { filter:brightness(.96); }
+  .lg { display:grid; grid-template-columns:1fr auto; gap:4px 12px; align-items:center; padding:8px 6px;
+        border-bottom:1px solid var(--line); }
+  .lg:last-child { border-bottom:0; }
+  .lg .nm { font-weight:600; font-size:13px; }
+  .lg .meta { color:var(--mute); font-size:12px; grid-column:1; }
+  .lg .get { grid-row:1 / span 2; grid-column:2; }
+  .new { font-size:11px; color:#1a6b33; background:#edf7ef; border-radius:4px; padding:0 5px; margin-left:4px; font-weight:400; }
+  .head-r { display:flex; gap:8px; align-items:center; }
+  .linkbtn { background:none; color:var(--accent); padding:0; font-size:13px; }
+  .files { color:var(--mute); font-size:13px; }
+  .opt { margin-top:16px; border-top:1px solid var(--line); padding-top:12px; }
+  .opt-head { font-weight:600; display:flex; gap:8px; align-items:center; }
+  .hint { color:#444c56; font-size:13px; margin:4px 0 0 24px; }
+  .hint b { font-weight:600; color:var(--ink); }
+  .opt-body { margin:10px 0 0 24px; }
+  .opt-body[hidden] { display:none; }
+  select { padding:5px 8px; border:1px solid var(--line); border-radius:6px; font-size:14px; }
+  .tickets { margin:8px 0 0 16px; border:1px solid #c9d1d9; border-radius:8px; overflow:hidden; }
+  .ticket { display:grid; grid-template-columns:22px 118px 150px 64px 1fr; gap:0; align-items:stretch; border-top:1px solid var(--line); }
+  .ticket > * { padding:5px 8px; align-self:center; }
+  .ticket > * + * { border-left:1px solid var(--line); align-self:stretch; display:flex; align-items:center; }
+  .ticket:hover { background:#f6f8fa; }
+  .ticket.head { color:var(--mute); font-size:12px; font-weight:600; background:#f6f8fa; border-top:0; }
+  .ticket.off { color:#9aa1a9; }
+  .ticket .sc { color:var(--mute); font-size:13px; }
+  .ticket.grp { border-top:1px solid #c9d1d9; }
+  .offgrp { margin-top:6px; }
+  .offgrp > summary { cursor:pointer; color:var(--mute); font-size:13px; padding:4px 6px; }
+  .box { border-radius:8px; padding:9px 12px; font-size:13px; margin-top:10px; line-height:1.6; }
+  .box.info { background:#ddf4ff; color:#0a3069; border:1px solid #b6e3ff; }
+  .box.warn { background:#fff8c5; color:#4d2d00; border:1px solid #f0d77a; }
+  .box b { font-weight:600; }
+  .box ul { margin:4px 0 0; padding-left:18px; }
+  .err { color:var(--fail); font-size:13px; }
+  .note { color:var(--mute); font-size:13px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--mute); font-weight:600; background:#fafafa; }
+  tr.run { cursor:pointer; }
+  tr.run:hover { background:#fafafa; }
+  td.nw { white-space:nowrap; }
+  td.id { font:12px ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--mute); white-space:nowrap; }
+  .clip { max-width:260px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .clip .n { color:var(--mute); }
+  #tip { position:fixed; z-index:20; max-width:420px; background:#1f2328; color:#fff; font-size:12px; line-height:1.6;
+         padding:6px 10px; border-radius:6px; pointer-events:none; white-space:pre-line; display:none; }
+  .optc { min-width:150px; }
+  .optc { white-space:nowrap; }
+  .res { display:grid; grid-template-columns:auto 1fr; gap:3px 10px; align-items:center; }
+  .res .tk { font-size:12px; color:var(--mute); white-space:nowrap; }
+  .chip { font-size:11px; padding:0 6px; border-radius:4px; background:#eef0f2; color:#444c56; white-space:nowrap; }
+  .more { background:none; color:var(--accent); padding:0 2px; font-size:12px; }
+  .acts { display:flex; gap:6px; flex-wrap:nowrap; align-items:flex-start; white-space:nowrap; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; white-space:nowrap; }
+  .v-pass { color:var(--pass); background:var(--pass-bg); }
+  .v-fail { color:var(--fail); background:var(--fail-bg); }
+  .v-review { color:var(--rev); background:var(--rev-bg); }
+  .v-repro { color:var(--rep); background:var(--rep-bg); }
+  .v-info { color:var(--mute); background:#eef0f2; }
+  .s-실패 { color:var(--fail); } .s-완료 { color:var(--pass); }
+  .bar { height:4px; background:var(--line); border-radius:2px; width:90px; margin-top:4px; }
+  .bar > i { display:block; height:100%; background:var(--accent); border-radius:2px; }
+  .menu { position:relative; display:inline-block; }
+  .menu > summary { list-style:none; cursor:pointer; }
+  .menu > summary::-webkit-details-marker { display:none; }
+  .menu .pop { position:absolute; right:0; z-index:5; background:#fff; border:1px solid var(--line); border-radius:8px;
+               padding:6px; min-width:260px; box-shadow:0 4px 12px rgba(0,0,0,.08); }
+  #ledgerPop { min-width:340px; }
+  #ledgerPop .lg button { display:inline-block; width:auto; background:#f4f0fc; color:#5b3a99;
+                         border:1px solid #ddd0f3; border-radius:8px; padding:4px 12px; }
+  #ledgerPop .lg button:disabled { background:#f6f8fa; color:#9aa1a9; border-color:var(--line); }
+  .menu .pop a, .menu .pop button { display:block; width:100%; text-align:left; padding:5px 8px; font-size:13px;
+               color:var(--accent); background:none; border:0; text-decoration:none; cursor:pointer; }
+  .detail td { background:#fcfcfb; }
+  .wrap { overflow-x:auto; }
+  dialog { border:1px solid var(--line); border-radius:10px; padding:18px; width:min(760px, 94vw); }
+  dialog::backdrop { background:rgba(0,0,0,.25); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>KC 파싱 품질 검증 도구</h1>
+    <div class="who"><span id="me"></span><button class="ghost" id="logout">로그아웃</button></div>
+  </header>
+
+  <section class="card">
+    <div class="row" style="margin-top:0"><strong>PDF 올리기</strong></div>
+    <div id="drop" class="drop" style="margin-top:8px">PDF를 여기로 끌어 놓거나 눌러서 선택 (여러 개 가능)</div>
+    <input id="file" type="file" accept="application/pdf,.pdf" multiple hidden>
+    <div id="picked" class="files" style="margin-top:8px">선택한 파일 없음</div>
+
+    <div class="opt">
+      <label class="opt-head"><input type="checkbox" id="optOn" checked> 검증 옵션 사용</label>
+      <div class="hint" id="optHint"></div>
+      <div class="opt-body" id="optMain"></div>
+    </div>
+    <div class="row spread">
+      <span id="runMsg"></span>
+      <button id="go" disabled>파싱 실행</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row spread" style="margin-top:0">
+      <h2>실행 목록</h2>
+      <div class="head-r">
+        <select id="roundFilter" title="차수로 거르기"></select>
+        <details class="menu" id="ledgerMenu"><summary class="btn ghost t-ledger">차수별 누적 시트 ▾</summary><div class="pop" id="ledgerPop"></div></details>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:8px"><table>
+      <thead><tr><th>실행 ID</th><th>실행일시</th><th>실행자</th><th>파일</th><th>검증 옵션</th><th>상태</th><th>내려받기</th><th></th></tr></thead>
+      <tbody id="runs"><tr><td colspan="8" class="note">불러오는 중…</td></tr></tbody>
+    </table></div>
+  </section>
+</main>
+<div id="tip"></div>
+
+<dialog id="re">
+  <h2 id="reTitle"></h2>
+  <div id="reBody" style="margin-top:10px"></div>
+  <div class="row spread">
+    <span id="reMsg"></span>
+    <span><button class="ghost" id="reCancel">취소</button> <button id="reGo">분석</button></span>
+  </div>
+  <p class="note">→ 같은 실행에 새 시트가 추가됩니다. 이전 시트는 [시트 ▾]에서 계속 받을 수 있습니다.<br>
+     재파싱하지 않으므로 산출물(refined.json, refined.md)은 바뀌지 않습니다.</p>
+</dialog>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const enc = encodeURIComponent;
+let ROUNDS = [];
+
+async function api(url, opts = {}) {
+  const r = await fetch(url, opts);
+  if (r.status === 401) { location.href = "/login"; throw new Error("로그인이 필요합니다"); }
+  return r;
+}
+async function detail(r) { try { return (await r.json()).detail || r.status; } catch (e) { return r.status; } }
+const postJSON = (url, body) => api(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+const when = (iso) => { const d = new Date(iso); const p = (n) => String(n).padStart(2, "0");
+  return isNaN(d) ? esc(iso) : `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
+
+// ---------------------------------------------------------------- 검증 옵션 (메인·다시 분석 공용)
+class OptionPanel {
+  constructor(el, onChange) { this.el = el; this.onChange = onChange; this.files = []; this.roundId = null;
+    this.checked = new Set(); this.applicable = null; this.plan = null; this.notice = ""; this.seq = 0; }
+  round() { return ROUNDS.find((r) => r.id === this.roundId); }
+  setRound(id, checked) {
+    this.roundId = id;
+    const r = this.round();
+    const ids = r ? r.tickets.map((t) => t.id) : [];
+    this.checked = new Set(checked ? checked.filter((t) => ids.includes(t)) : ids);  // 없어진 티켓(예: 기타)은 뺌
+    this.notice = "";
+    return this.refresh();
+  }
+  setFiles(names) { this.files = names; return this.refresh(); }
+  async refresh() {
+    const seq = ++this.seq, r = this.round();
+    if (!r) { this.plan = null; this.render(); return; }
+    if (!this.files.length) { this.applicable = null; this.plan = null; this.render(); return; }
+    const base = await (await postJSON(`/api/rounds/${enc(r.id)}/plan`, { filenames: this.files, tickets: [] })).json();
+    if (seq !== this.seq) return;
+    this.applicable = new Set(base.applicable);
+    const dropped = [...this.checked].filter((t) => !this.applicable.has(t));
+    dropped.forEach((t) => this.checked.delete(t));
+    if (dropped.length) this.notice = `올린 파일과 관계없는 티켓 ${dropped.length}개는 선택을 해제했습니다.`;
+    const p = await (await postJSON(`/api/rounds/${enc(r.id)}/plan`, { filenames: this.files, tickets: [...this.checked] })).json();
+    if (seq !== this.seq) return;
+    this.plan = p;
+    this.render();
+  }
+  nonGolden() { return (this.plan?.docs || []).filter((d) => !d.doc_key).map((d) => d.filename); }
+  errors() {
+    if (!this.round()) return ["QA 차수를 고르세요"];
+    if (this.nonGolden().length) return ["골든셋이 아닌 파일이 있습니다. 파일을 빼거나 검증 옵션을 끄세요"];
+    if (this.plan && this.plan.errors.length) return this.plan.errors;
+    if (!this.checked.size) return ["선택한 티켓이 없습니다. 옵션을 끄면 산출물만 받습니다"];
+    return [];
+  }
+  render() {
+    const r = this.round();
+    const opts = ROUNDS.map((x, i) => `<option value="${esc(x.id)}" ${x.id === this.roundId ? "selected" : ""}>${esc(x.name)}${i === 0 && ROUNDS.length > 1 ? " (최신)" : ""}</option>`).join("");
+    // 범위는 묶음의 첫 줄에만 쓰고, 묶음이 바뀌면 위에 선을 긋는다
+    const rows = (list, ok) => list.map((t, i) => {
+      const first = i === 0 || list[i - 1].scope !== t.scope;
+      return `<label class="ticket ${ok ? "" : "off"} ${first && i ? "grp" : ""}">
+        <input type="checkbox" data-t="${esc(t.id)}" ${ok && this.checked.has(t.id) ? "checked" : ""} ${ok ? "" : "disabled"}>
+        <span class="sc">${first ? esc(t.scope || "") : ""}</span><span>${esc(t.label || t.id)}</span>
+        <span>${esc(t.vendor)}</span><span>${esc(t.desc)}</span></label>`;
+    }).join("");
+    const on = r ? r.tickets.filter((t) => !this.applicable || this.applicable.has(t.id)) : [];
+    const off = r ? r.tickets.filter((t) => this.applicable && !this.applicable.has(t.id)) : [];
+    const bad = this.nonGolden();
+    const boxes = [];
+    if (bad.length) boxes.push(`<div class="box warn"><b>골든셋이 아닌 파일 ${bad.length}개</b>는 검증할 수 없습니다.
+        <ul>${bad.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
+        이 파일을 빼거나, 검증 옵션을 끄고 산출물만 받으세요.</div>`);
+    if (this.notice && on.length) boxes.push(`<div class="box info">${esc(this.notice)} 해제한 티켓은 아래 <b>선택 불가</b> 목록에 있습니다.</div>`);
+    this.el.innerHTML = `
+      <div>QA 차수 <select class="rsel">${opts}</select></div>
+      <div class="note" style="margin-top:4px">${r ? `대상 문서: ${esc(r.vendor_note)} · 골든셋 파일명을 바꾸지 말고 그대로 올리세요` : ""}</div>
+      ${boxes.join("")}
+      ${on.length ? `<div class="tickets">
+        <div class="ticket head"><span></span><span>범위</span><span>티켓</span><span>대상 문서</span><span>확인 내용</span></div>
+        ${rows(on, true)}</div>
+        <div class="row" style="margin-top:6px"><button class="ghost all">전체 선택</button><button class="ghost none">전체 해제</button></div>` : ""}
+      ${off.length ? `<details class="offgrp"><summary>선택 불가 ${off.length}개 · 올린 파일에 해당 문서가 없는 티켓</summary>
+        ${rows(off, false)}</details>` : ""}
+      ${(this.plan?.notes || []).map((n) => `<div class="note" style="margin-top:6px">${esc(n)}</div>`).join("")}`;
+    this.el.querySelector(".rsel").onchange = (e) => this.setRound(e.target.value);
+    this.el.querySelectorAll("input[data-t]").forEach((cb) => cb.onchange = () => {
+      cb.checked ? this.checked.add(cb.dataset.t) : this.checked.delete(cb.dataset.t);
+      this.notice = ""; this.refresh();
+    });
+    const all = this.el.querySelector(".all"), none = this.el.querySelector(".none");
+    if (all) all.onclick = () => { on.forEach((t) => this.checked.add(t.id)); this.notice = ""; this.refresh(); };
+    if (none) none.onclick = () => { this.checked.clear(); this.notice = ""; this.refresh(); };
+    this.onChange && this.onChange();
+  }
+  value() { return { round: this.roundId, tickets: [...this.checked] }; }
+}
+
+// ---------------------------------------------------------------- 업로드·실행
+let picked = [];
+const main = new OptionPanel($("#optMain"), updateGo);
+
+function updateGo() {
+  const on = $("#optOn").checked;
+  $("#optMain").hidden = !on;
+  $("#optHint").innerHTML = on
+    ? "<b>켜짐</b> — 파싱 산출물(refined.json, refined.md)과 함께, 고른 티켓으로 판정한 <b>분석 시트(xlsx)</b>를 받습니다."
+    : "<b>꺼짐</b> — 파싱 산출물(refined.json, refined.md)만 받습니다.";
+  const errs = !picked.length ? [] : on ? main.errors() : [];
+  $("#go").disabled = !picked.length || errs.length > 0;
+  $("#runMsg").innerHTML = errs.length ? `<span class="err">${esc(errs[0])}</span>` : "";
+}
+function setFiles(list) {
+  picked = [...list].filter((f) => f.name.toLowerCase().endsWith(".pdf"));
+  $("#picked").textContent = picked.length ? `${picked.length}개: ` + picked.map((f) => f.name).join(", ") : "선택한 파일 없음";
+  main.setFiles(picked.map((f) => f.name));
+  updateGo();
+}
+const drop = $("#drop");
+drop.onclick = () => $("#file").click();
+$("#file").onchange = (e) => setFiles(e.target.files);
+drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); setFiles(e.dataTransfer.files); };
+$("#optOn").onchange = updateGo;
+
+$("#go").onclick = async () => {
+  const fd = new FormData();
+  picked.forEach((f) => fd.append("files", f, f.name));
+  if ($("#optOn").checked) fd.append("option", JSON.stringify(main.value()));
+  $("#go").disabled = true; $("#go").textContent = "올리는 중…";
+  try {
+    const r = await api("/api/runs", { method: "POST", body: fd });
+    if (!r.ok) throw new Error(await detail(r));
+    $("#file").value = ""; setFiles([]);
+    await main.setRound(main.roundId);  // 다음 실행은 다시 전체 체크로 시작
+    loadRuns();
+  } catch (e) {
+    $("#runMsg").innerHTML = `<span class="err">업로드 실패: ${esc(e.message)}</span>`;
+  } finally {
+    $("#go").textContent = "파싱 실행"; updateGo();
+  }
+};
+
+// ---------------------------------------------------------------- 실행 목록
+const VCLASS = { "Pass": "v-pass", "재현 안 됨": "v-pass", "Fail": "v-fail", "검토 필요": "v-review",
+                 "재현": "v-repro", "확인됨": "v-info", "개발 확인 필요": "v-info" };
+const pill = (v, n) => `<span class="pill ${VCLASS[v] || "v-info"}">${esc(v)} ${esc(n)}</span>`;
+const open = new Set(), optOpen = new Set();
+let RUNS = [], lastSig = "";
+const OPT_LIMIT = 3;
+
+function filesCell(x) {
+  const names = x.filenames || [];
+  return `<span class="nw" data-tip="${esc(names.join("\n"))}">${names.length}개</span>`;
+}
+// 실행에 분석한 차수가 여럿이면 차수마다 한 줄. 차수로 거르면 그 차수만.
+const runAnalyses = (x, f) => (x.analyses || []).filter((a) => !f || f === "-" || a.round === f);
+function optCell(x, f) {
+  const list = runAnalyses(x, f);
+  if (!list.length) return `<span class="note">끔 · 산출물만</span>`;
+  return list.map((a) => {
+    const r = ROUNDS.find((y) => y.id === a.round);
+    const ts = a.tickets || [];
+    const all = r && ts.length === r.tickets.length && ts.every((t) => r.tickets.some((y) => y.id === t));
+    return `<div class="optc" data-tip="${esc(ts.join("\n"))}">${esc(r ? r.name : a.round)} · ${all ? "전체 " : ""}${ts.length}개</div>`;
+  }).join("");
+}
+
+const tip = $("#tip");
+const hideTip = () => { tip.style.display = "none"; };
+document.addEventListener("mouseover", (e) => {
+  const el = e.target.closest("[data-tip]");
+  if (!el || !el.dataset.tip || (el.classList.contains("clip") && el.scrollWidth <= el.clientWidth)) return hideTip();
+  tip.textContent = el.dataset.tip; tip.style.display = "block";
+  const b = el.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(b.left, innerWidth - tip.offsetWidth - 8)) + "px";
+  tip.style.top = (b.bottom + 6 + tip.offsetHeight > innerHeight ? b.top - tip.offsetHeight - 6 : b.bottom + 6) + "px";
+});
+document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) hideTip(); });
+addEventListener("scroll", hideTip, true);
+
+function sheetLinks(r, f) {
+  const url = (s) => `/api/runs/${enc(r.id)}/sheets/${enc(s)}`;
+  const names = r.sheets.filter((s, i) => !f || f === "-" || (r.sheet_rounds || [])[i] === f);  // 차수로 거르면 그 차수 시트만
+  if (!names.length) return "";
+  if (names.length === 1) return `<a class="btn ghost t-sheet" href="${url(names[0])}">시트 1</a>`;
+  return `<details class="menu"><summary class="btn ghost t-sheet">시트 ${names.length} ▾</summary><div class="pop">
+    ${names.slice().reverse().map((s) => `<a href="${url(s)}">${esc(s)}</a>`).join("")}</div></details>`;
+}
+
+async function loadRuns() {
+  const r = await api("/api/runs");
+  if (!r.ok) return;
+  const f = $("#roundFilter").value;
+  RUNS = (await r.json()).filter((x) => !f || (f === "-" ? !(x.analyses || []).length : runAnalyses(x, f).length));
+  const sig = f + "|" + JSON.stringify(RUNS) + "|" + [...open] + "|" + [...optOpen];
+  if (sig === lastSig) { for (const id of open) loadDetail(id); return; }
+  lastSig = sig; hideTip();
+  const keepMenus = new Set([...document.querySelectorAll("#runs details.menu[open]")].map((d) => d.dataset.k));
+  const rows = [];
+  for (const x of RUNS) {
+    rows.push(`<tr class="run" data-id="${esc(x.id)}">
+      <td class="id">${esc(x.id)}</td><td class="nw">${when(x.created_at)}</td><td>${esc(x.user)}</td>
+      <td>${filesCell(x)}</td><td>${optCell(x, f)}</td>
+      <td class="nw">${esc(x.state_label)}${x.error ? `<div class="err">${esc(x.error)}</div>` : ""}</td>
+      <td><div class="acts">
+        ${x.has_outputs ? `<a class="btn ghost t-zip" href="/api/runs/${enc(x.id)}/outputs.zip">산출물 zip</a>` : ""}
+        ${sheetLinks(x, f)}
+      </div></td>
+      <td class="nw">${x.can_reanalyze ? `<button class="ghost t-re re" data-id="${esc(x.id)}">다시 분석</button>` : ""}</td></tr>`);
+    if (open.has(x.id)) rows.push(`<tr class="detail"><td colspan="8" id="d-${esc(x.id)}">불러오는 중…</td></tr>`);
+  }
+  $("#runs").innerHTML = rows.join("") || `<tr><td colspan="8" class="note">${f ? "이 차수의 실행이 없습니다" : "아직 실행이 없습니다"}</td></tr>`;
+  document.querySelectorAll("#runs details.menu").forEach((d, i) => { d.dataset.k = i; if (keepMenus.has(String(i))) d.open = true; });
+  document.querySelectorAll("tr.run").forEach((tr) => tr.onclick = (e) => {
+    if (e.target.closest("a,button,details")) return;
+    if (String(getSelection()).trim()) return;  // 실행 ID 등을 드래그해 복사하는 중
+    const id = tr.dataset.id;
+    open.has(id) ? open.delete(id) : open.add(id);
+    loadRuns();
+  });
+  document.querySelectorAll("button.re").forEach((b) => b.onclick = () => openReanalyze(b.dataset.id));
+  for (const id of open) loadDetail(id);
+}
+
+// 검증 범위(티켓)마다 한 줄: 티켓 · 판정별 개수
+function resultCell(it) {
+  const sc = it.scope;
+  if (!sc) return '<span class="note">검증 옵션 끔</span>';
+  if (!sc.doc_key) return '<span class="note" data-tip="골든셋 파일명과 맞지 않아 검증하지 않습니다">골든셋 아님</span>';
+  if (!sc.tickets.length) return `<span class="note" data-tip="${esc(sc.doc_key)}">고른 티켓 중 이 문서에 해당하는 티켓 없음</span>`;
+  const known = sc.tickets.some((t) => t.counts);
+  if (!known) {  // 티켓별 개수를 저장하기 전의 분석
+    const tot = Object.entries(it.counts || {}).map(([k, v]) => pill(k, v)).join(" ");
+    return tot ? `${tot}<div class="note">티켓별 개수는 [다시 분석] 후 보입니다</div>` : '<span class="note">—</span>';
+  }
+  return `<div class="res">${sc.tickets.map((t) => {
+    const tip = [t.scope, t.label !== t.id ? t.label : "", t.desc].filter(Boolean).join(" · ");
+    const ps = Object.entries(t.counts || {}).map(([k, v]) => pill(k, v)).join(" ");
+    return `<span class="tk" data-tip="${esc(tip)}">${esc(t.id)}</span><span>${ps || '<span class="note">—</span>'}</span>`;
+  }).join("")}</div>`;
+}
+
+async function loadDetail(id) {
+  const cell = document.getElementById(`d-${id}`);
+  if (!cell) return;
+  const rf = $("#roundFilter").value;  // 차수로 거르면 그 차수 분석 결과로
+  const r = await api(`/api/runs/${enc(id)}${rf && rf !== "-" ? `?round=${enc(rf)}` : ""}`);
+  if (!r.ok) { cell.textContent = "실행을 찾을 수 없습니다"; return; }
+  const d = await r.json();
+  const f = (it, n) => `/api/runs/${enc(id)}/files/${enc(it.folder)}/${n}`;
+  cell.innerHTML = `<table><thead><tr><th>파일</th><th>상태</th><th>검증 범위 별 판정 결과</th><th>산출물</th></tr></thead><tbody>
+    ${d.items.map((it) => `<tr>
+      <td>${esc(it.filename)}</td>
+      <td class="s-${esc(it.state)} nw">${esc(it.state)}${it.state === "파싱중" ? ` ${it.progress}%<div class="bar"><i style="width:${it.progress}%"></i></div>` : ""}
+        ${it.error ? `<div class="err">${esc(it.error)}</div>` : ""}</td>
+      <td>${resultCell(it)}</td>
+      <td class="nw">${it.has_json ? `<a href="${f(it, "refined.json")}">[refined.json]</a>` : ""}
+          ${it.has_md ? `<a href="${f(it, "refined.md")}">[refined.md]</a>` : ""}</td></tr>`).join("")}
+  </tbody></table>`;
+}
+
+// ---------------------------------------------------------------- 다시 분석
+let reRun = null;
+const rePanel = new OptionPanel($("#reBody"), () => {
+  const errs = rePanel.errors();
+  $("#reGo").disabled = errs.length > 0;
+  $("#reMsg").innerHTML = errs.length ? `<span class="err">${esc(errs[0])}</span>` : "";
+});
+async function openReanalyze(id) {
+  const d = await (await api(`/api/runs/${enc(id)}`)).json();
+  reRun = d;
+  const files = d.items.filter((it) => it.has_json).map((it) => it.filename);
+  $("#reTitle").textContent = `다시 분석 — ${when(d.created_at)} 실행 (${files.length}개 문서, 재파싱 없음)`;
+  rePanel.files = files;
+  const rid = d.option && ROUNDS.some((r) => r.id === d.option.round) ? d.option.round : ROUNDS[0]?.id;
+  await rePanel.setRound(rid, d.option && d.option.round === rid ? d.option.tickets : null);
+  $("#re").showModal();
+}
+$("#reCancel").onclick = () => $("#re").close();
+$("#reGo").onclick = async () => {
+  $("#reGo").disabled = true;
+  try {
+    const r = await postJSON(`/api/runs/${enc(reRun.id)}/reanalyze`, rePanel.value());
+    if (!r.ok) throw new Error(await detail(r));
+    $("#re").close();
+    loadRuns();
+  } catch (e) {
+    $("#reMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+    $("#reGo").disabled = false;
+  }
+};
+
+// ---------------------------------------------------------------- 누적 시트·로그인
+async function renderLedgerMenu() {
+  const r = await api("/api/ledger");
+  const st = r.ok ? await r.json() : [];
+  $("#ledgerPop").innerHTML = `<div class="note" style="padding:2px 6px 6px">차수마다 따로 쌓입니다. 문서별로 가장 최근 분석 결과가 남습니다.</div>` +
+    st.map((x, i) => `<div class="lg">
+      <div class="nm">${esc(x.name)}${i === 0 && st.length > 1 ? '<span class="new">최신</span>' : ""}</div>
+      <div class="meta">기준 ${esc(x.revised)} · 문서 ${x.docs}/${x.docs_total} · ${x.updated_at ? `${when(x.updated_at)} 갱신` : "아직 결과 없음"}</div>
+      <button class="ghost t-ledger get" data-r="${esc(x.round)}" ${x.docs ? "" : "disabled"}>받기</button></div>`).join("");
+  document.querySelectorAll("#ledgerPop button[data-r]").forEach((b) => b.onclick = async () => {
+    const r = await api(`/api/ledger/${enc(b.dataset.r)}.xlsx`);
+    if (!r.ok) { alert(await detail(r)); return; }
+    const name = decodeURIComponent((r.headers.get("content-disposition") || "").split("filename*=utf-8''")[1] || "누적.xlsx");
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(await r.blob()), download: name });
+    a.click(); URL.revokeObjectURL(a.href);
+    $("#ledgerMenu").open = false;
+  });
+}
+$("#ledgerMenu").addEventListener("toggle", () => { if ($("#ledgerMenu").open) renderLedgerMenu(); });
+function renderRoundFilter() {
+  $("#roundFilter").innerHTML = `<option value="">전체 차수</option>` +
+    ROUNDS.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("") +
+    `<option value="-">옵션 끔 (산출물만)</option>`;
+  $("#roundFilter").onchange = () => loadRuns();
+}
+$("#logout").onclick = async () => { await fetch("/api/logout", { method: "POST" }); location.href = "/login"; };
+
+(async () => {
+  const me = await (await api("/api/me")).json();
+  $("#me").textContent = me.user;
+  ROUNDS = await (await api("/api/rounds")).json();
+  renderRoundFilter();
+  await main.setRound(ROUNDS[0]?.id);
+  updateGo();
+  loadRuns();
+  setInterval(loadRuns, 3000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KC 파싱 품질 검증 도구 로그인</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1f2328; --mute:#6a737d; --line:#e3e3e0; --fail:#cf222e; --accent:#0969da; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:14px/1.5 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  main { max-width:360px; margin:12vh auto 0; padding:0 16px; }
+  h1 { font-size:20px; margin:0 0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; }
+  label { display:block; font-size:13px; color:var(--mute); margin:0 0 4px; }
+  input { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; font-size:14px; margin-bottom:14px; }
+  button { width:100%; background:var(--accent); color:#fff; border:0; border-radius:8px; padding:10px; font-size:14px; cursor:pointer; }
+  button:disabled { opacity:.45; }
+  .err { color:var(--fail); font-size:13px; min-height:20px; margin-top:10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>KC 파싱 품질 검증 도구</h1>
+  <form class="card" id="f">
+    <label for="u">아이디</label>
+    <input id="u" autocomplete="username" required autofocus>
+    <label for="p">비밀번호</label>
+    <input id="p" type="password" autocomplete="current-password" required>
+    <button id="go">로그인</button>
+    <div class="err" id="err"></div>
+  </form>
+</main>
+<script>
+document.getElementById("f").onsubmit = async (e) => {
+  e.preventDefault();
+  const go = document.getElementById("go"), err = document.getElementById("err");
+  go.disabled = true; err.textContent = "";
+  try {
+    const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: document.getElementById("u").value, password: document.getElementById("p").value }) });
+    if (r.ok) { location.href = "/"; return; }
+    err.textContent = (await r.json()).detail || "로그인 실패";
+  } catch (x) { err.textContent = "서버에 연결할 수 없습니다"; }
+  go.disabled = false;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,1239 @@
+{
+ "rows": [
+  {
+   "doc_key": "VA_Pt3_Ch10",
+   "pages": "1",
+   "tickets": "EX-211",
+   "kind": "재검증",
+   "expected": "`Part 3 Structure` level 1, `Chapter 10 Additional rules` level 2",
+   "checks": [
+    [
+     "heading",
+     {
+      "page": 1,
+      "text": "Part 3 Structure",
+      "level": 1
+     }
+    ],
+    [
+     "heading",
+     {
+      "page": 1,
+      "text": "Chapter 10 Additional rules",
+      "level": 2
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt3_Ch10",
+   "pages": "1",
+   "tickets": "EX-211",
+   "kind": "재검증",
+   "expected": "표지 Part·Chapter 사이 본문이 없어 한 청크, 최상위(level 1 Part) 청크라 `hierarchy` null",
+   "checks": [
+    [
+     "cover_same_chunk",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt3_Ch10",
+   "pages": "5",
+   "tickets": "EX-211, EX-204",
+   "kind": "재검증",
+   "expected": "Section 헤딩 level 3, `2 Bottom impact load` level 4, `2.1 Design bottom impact load` level 5",
+   "checks": [
+    [
+     "heading",
+     {
+      "page": 5,
+      "text": "Section",
+      "level": 3
+     }
+    ],
+    [
+     "heading",
+     {
+      "page": 5,
+      "clause": "2",
+      "level": 4
+     }
+    ],
+    [
+     "heading",
+     {
+      "page": 5,
+      "clause": "2.1",
+      "level": 5
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt3_Ch10",
+   "pages": "전체",
+   "tickets": "EX-210",
+   "kind": "재검증",
+   "expected": "제목 없는 점 번호 조항 헤딩 + toc 행, 목록 번호·제목 있는 조항 변화 없음",
+   "checks": [
+    [
+     "untitled_dotted",
+     {}
+    ],
+    [
+     "list_numbers_unchanged",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt4_Ch2",
+   "pages": "3",
+   "tickets": "EX-202, EX-206",
+   "kind": "재검증",
+   "expected": "`1.1 Introduction…12`이 목차 표 마지막 행, 별도 text 청크 없음",
+   "checks": [
+    [
+     "in_table",
+     {
+      "page": 3,
+      "text": "1.1 Introduction"
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt4_Ch2",
+   "pages": "전체",
+   "tickets": "EX-211, EX-210",
+   "kind": "결함 아님 1",
+   "expected": "공통: Part 1 > Chapter 2 > Section 3 > 조항 번호 단마다 +1 / 제목 없는 점 번호 조항 헤딩 + toc 행",
+   "checks": [
+    [
+     "va_levels",
+     {}
+    ],
+    [
+     "untitled_dotted",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt4_Ch2",
+   "pages": "1",
+   "tickets": "EX-211",
+   "kind": "재검증",
+   "expected": "표지 Part·Chapter 사이 본문이 없어 한 청크, 최상위(level 1 Part) 청크라 `hierarchy` null",
+   "checks": [
+    [
+     "cover_same_chunk",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt4_Ch6",
+   "pages": "전체",
+   "tickets": "EX-210",
+   "kind": "재검증",
+   "expected": "제목 없는 점 번호 조항이 모두 헤딩 + toc 행(title = 첫 문단 문장), 뒤 문단·a) b) 목록은 그 헤딩 본문",
+   "checks": [
+    [
+     "untitled_dotted",
+     {}
+    ],
+    [
+     "list_numbers_unchanged",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt4_Ch6",
+   "pages": "1",
+   "tickets": "EX-211",
+   "kind": "재검증",
+   "expected": "표지 Part·Chapter 사이 본문이 없어 한 청크, 최상위(level 1 Part) 청크라 `hierarchy` null",
+   "checks": [
+    [
+     "cover_same_chunk",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt4_Ch6",
+   "pages": "전체",
+   "tickets": "EX-211",
+   "kind": "재검증",
+   "expected": "level 7 이상 헤딩 없음(6단을 넘는 조항은 본문)",
+   "checks": [
+    [
+     "no_level7",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt4_Ch6",
+   "pages": "4",
+   "tickets": "EX-202",
+   "kind": "잔존 확인",
+   "expected": "`4.2 Storage tanks…20` text로 남음",
+   "checks": [
+    [
+     "text_remains",
+     {
+      "page": 4,
+      "text": "4.2 Storage tanks"
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt4_Ch8",
+   "pages": "6",
+   "tickets": "EX-202, EX-206",
+   "kind": "재검증",
+   "expected": "`Section 9 Example installations…64`이 표 마지막 행, `item_label: table`, `is_toc: true`",
+   "checks": [
+    [
+     "in_table",
+     {
+      "page": 6,
+      "text": "Section 9 Example installations",
+      "require_is_toc": true
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt4_Ch8",
+   "pages": "전체",
+   "tickets": "EX-211, EX-210",
+   "kind": "결함 아님 1",
+   "expected": "공통: Part 1 > Chapter 2 > Section 3 > 조항 번호 단마다 +1 / 제목 없는 점 번호 조항 헤딩 + toc 행",
+   "checks": [
+    [
+     "va_levels",
+     {}
+    ],
+    [
+     "untitled_dotted",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt4_Ch8",
+   "pages": "1",
+   "tickets": "EX-211",
+   "kind": "재검증",
+   "expected": "표지 Part·Chapter 사이 본문이 없어 한 청크, 최상위(level 1 Part) 청크라 `hierarchy` null",
+   "checks": [
+    [
+     "cover_same_chunk",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt4_Ch9",
+   "pages": "전체",
+   "tickets": "EX-211, EX-210",
+   "kind": "재검증",
+   "expected": "공통: Part 1 > Chapter 2 > Section 3 > 조항 번호 단마다 +1 / 제목 없는 점 번호 조항 헤딩 + toc 행",
+   "checks": [
+    [
+     "va_levels",
+     {}
+    ],
+    [
+     "untitled_dotted",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt4_Ch9",
+   "pages": "1",
+   "tickets": "EX-211",
+   "kind": "재검증",
+   "expected": "표지 Part·Chapter 사이 본문이 없어 한 청크, 최상위(level 1 Part) 청크라 `hierarchy` null",
+   "checks": [
+    [
+     "cover_same_chunk",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt6_Ch2",
+   "pages": "8",
+   "tickets": "EX-210",
+   "kind": "결함 아님 1",
+   "expected": "점 3개 조항(`3.1.2.4` 등, level 7)은 본문 유지",
+   "checks": [
+    [
+     "text_remains",
+     {
+      "page": 8,
+      "text": "3.1.2.4 Example clause"
+     }
+    ],
+    [
+     "no_level7",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt6_Ch2",
+   "pages": "전체",
+   "tickets": "EX-211",
+   "kind": "재검증",
+   "expected": "Part 1 > Chapter 2 > Section 3 > 조항 번호 단마다 +1",
+   "checks": [
+    [
+     "va_levels",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt6_Ch2",
+   "pages": "1",
+   "tickets": "EX-211",
+   "kind": "재검증",
+   "expected": "표지 Part·Chapter 사이 본문이 없어 한 청크, 최상위(level 1 Part) 청크라 `hierarchy` null",
+   "checks": [
+    [
+     "cover_same_chunk",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt7_Ch2",
+   "pages": "전체",
+   "tickets": "EX-211, EX-210",
+   "kind": "재검증",
+   "expected": "공통: Part 1 > Chapter 2 > Section 3 > 조항 번호 단마다 +1 / 제목 없는 점 번호 조항 헤딩 + toc 행",
+   "checks": [
+    [
+     "va_levels",
+     {}
+    ],
+    [
+     "untitled_dotted",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VA_Pt7_Ch2",
+   "pages": "1",
+   "tickets": "EX-211",
+   "kind": "재검증",
+   "expected": "표지 Part·Chapter 사이 본문이 없어 한 청크, 최상위(level 1 Part) 청크라 `hierarchy` null",
+   "checks": [
+    [
+     "cover_same_chunk",
+     {}
+    ]
+   ]
+  },
+  {
+   "doc_key": "VB_PartB",
+   "pages": "2~3",
+   "tickets": "EX-209",
+   "kind": "재검증",
+   "expected": "속표지 목록 줄로 만든 toc 행 없음, 글자는 본문 줄로 남음",
+   "checks": [
+    [
+     "no_fake_toc",
+     {
+      "page": [
+       2,
+       3
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VB_PartB",
+   "pages": "12",
+   "tickets": "EX-202",
+   "kind": "잔존 확인",
+   "expected": "`1.1 General` 목차 줄이 text로 남음",
+   "checks": [
+    [
+     "text_remains",
+     {
+      "page": 12,
+      "text": "1.1 General"
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VB_PartF",
+   "pages": "2~3",
+   "tickets": "EX-209, EX-204",
+   "kind": "재검증",
+   "expected": "속표지 PART 줄로 만든 toc 행(제목 빈 행, URL 행) 없음",
+   "checks": [
+    [
+     "no_fake_toc",
+     {
+      "page": [
+       2,
+       3
+      ],
+      "patterns": [
+       "example.com"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VB_PartF",
+   "pages": "2",
+   "tickets": "EX-204, EX-209",
+   "kind": "결함 아님 2",
+   "expected": "문서 제목 행(`SAMPLE RULES FOR …`)은 level 2로 남음",
+   "checks": [
+    [
+     "heading",
+     {
+      "page": 2,
+      "text": "SAMPLE RULES FOR",
+      "level": 2
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VB_PartF",
+   "pages": "20, 22",
+   "tickets": "EX-201, EX-203",
+   "kind": "재검증",
+   "expected": "`2.4 Example procedures`(20), `3.1 Record keeping`(22)이 headers에서 빠지고 헤딩 + toc 행. `Pt F, Ch 2, Sec 1`은 headers 유지",
+   "checks": [
+    [
+     "not_in_headers",
+     {
+      "page": 20,
+      "text": "2.4 Example procedures",
+      "keep_prefix": "Pt F"
+     }
+    ],
+    [
+     "not_in_headers",
+     {
+      "page": 22,
+      "text": "3.1 Record keeping",
+      "keep_prefix": "Pt F"
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VB_PartF",
+   "pages": "5, 14",
+   "tickets": "EX-203",
+   "kind": "잔존 확인",
+   "expected": "목차 쪽 첫 행이 목차 표에 들어가지 않고 `headers`로 빠지는 현상 남음",
+   "checks": [
+    [
+     "header_remains",
+     {
+      "page": 5,
+      "text": "3 Example section"
+     }
+    ],
+    [
+     "header_remains",
+     {
+      "page": 14,
+      "text": "88"
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VB_PartF",
+   "pages": "30",
+   "tickets": "EX-204",
+   "kind": "결함 아님 3",
+   "expected": "발췌본이라 toc 행 level이 원본과 다름",
+   "checks": [
+    [
+     "manual",
+     {
+      "page": 30,
+      "note": "toc 행 level 기록"
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VB_PartF",
+   "pages": "9",
+   "tickets": "EX-202",
+   "kind": "확인 필요",
+   "expected": "`2.1 Pumps`: 번호 `2.1`만 표 마지막 행, `Pumps`는 text",
+   "checks": [
+    [
+     "in_table",
+     {
+      "page": 9,
+      "text": "2.1"
+     }
+    ],
+    [
+     "text_remains",
+     {
+      "page": 9,
+      "text": "Pumps"
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VC_part-3",
+   "pages": "11",
+   "tickets": "EX-202, EX-205",
+   "kind": "재검증",
+   "expected": "`TABLE 2 Example values…40`이 표 행에만 있고 수식 text 청크 없음",
+   "checks": [
+    [
+     "in_table",
+     {
+      "page": 11,
+      "text": "TABLE 2 Example values",
+      "last_row": false,
+      "absent_text": "X _{min}"
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VC_part-3",
+   "pages": "15",
+   "tickets": "EX-202, EX-206",
+   "kind": "재검증",
+   "expected": "`8.1 General…52`이 표 마지막 행, `item_label: table`, `is_toc: true`",
+   "checks": [
+    [
+     "in_table",
+     {
+      "page": 15,
+      "text": "8.1 General",
+      "require_is_toc": true
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VC_part-3",
+   "pages": "9",
+   "tickets": "EX-206",
+   "kind": "잔존 확인",
+   "expected": "`6.1 General…30` text로 남음",
+   "checks": [
+    [
+     "text_remains",
+     {
+      "page": 9,
+      "text": "6.1 General"
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VC_part-3",
+   "pages": "21",
+   "tickets": "EX-206",
+   "kind": "잔존 확인",
+   "expected": "`Example Panels…120` text로 남음",
+   "checks": [
+    [
+     "text_remains",
+     {
+      "page": 21,
+      "text": "Example Panels 120"
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VC_part-4",
+   "pages": "29",
+   "tickets": "EX-208",
+   "kind": "재검증",
+   "expected": "`page_meta.headers` = `Part 4 Systems and Equipment`, `Chapter 6 Pipe Systems`, `Section 2 Metal Pipes`, `4-6-2`. 본문 첫 문단 유지, toc에 머리말 행 없음",
+   "checks": [
+    [
+     "in_headers",
+     {
+      "page": 29,
+      "lines": [
+       "Part 4 Systems and Equipment",
+       "Chapter 6 Pipe Systems",
+       "Section 2 Metal Pipes",
+       "4-6-2"
+      ],
+      "no_heading": "Part 4 Chapter 6",
+      "body_starts": "the unit has been tested"
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VC_part-4",
+   "pages": "29",
+   "tickets": "EX-207",
+   "kind": "재검증",
+   "expected": "`5.13`과 `7.1`이 같은 level",
+   "checks": [
+    [
+     "same_level",
+     {
+      "page": 29,
+      "clauses": [
+       "5.13",
+       "7.1"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VC_part-4",
+   "pages": "30",
+   "tickets": "EX-208",
+   "kind": "재검증",
+   "expected": "이미 정상이던 머리말·본문 첫 문단 변화 없음",
+   "checks": [
+    [
+     "has_headers",
+     {
+      "page": 30
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VC_part-4",
+   "pages": "29",
+   "tickets": "EX-208",
+   "kind": "결함 아님 1",
+   "expected": "toc chapter가 앞 쪽 헤딩 값을 이어받아 머리말과 다를 수 있음",
+   "checks": [
+    [
+     "manual",
+     {
+      "page": 29,
+      "note": "toc chapter 값 기록"
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VC_part-5c1",
+   "pages": "12~13",
+   "tickets": "EX-207",
+   "kind": "재검증",
+   "expected": "`8.1.1`·`8.1.2`가 헤딩 + toc 행, `8`·`8.1`·`8.1.x` level = 3·4·5",
+   "checks": [
+    [
+     "heading",
+     {
+      "page": 12,
+      "clause": "8.1.1",
+      "level": 5
+     }
+    ],
+    [
+     "heading",
+     {
+      "page": 13,
+      "clause": "8.1.2",
+      "level": 5
+     }
+    ],
+    [
+     "heading",
+     {
+      "page": [
+       12,
+       13
+      ],
+      "clause": "8",
+      "level": 3
+     }
+    ],
+    [
+     "heading",
+     {
+      "page": [
+       12,
+       13
+      ],
+      "clause": "8.1",
+      "level": 4
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VC_part-5c1",
+   "pages": "7",
+   "tickets": "EX-205",
+   "kind": "잔존 확인",
+   "expected": "표 제목의 첨자가 text로 중복되는지",
+   "checks": [
+    [
+     "manual",
+     {
+      "page": 7,
+      "note": "첨자 text 중복 여부 확인"
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VC_part-5c1",
+   "pages": "10",
+   "tickets": "EX-202",
+   "kind": "잔존 확인",
+   "expected": "`4.3 Example renewal…44` 표에도 text에도 없음",
+   "checks": [
+    [
+     "text_absent",
+     {
+      "page": 10,
+      "text": "4.3 Example renewal"
+     }
+    ]
+   ]
+  },
+  {
+   "doc_key": "VC_part-5c1",
+   "pages": "본문",
+   "tickets": "EX-210",
+   "kind": "재검증",
+   "expected": "`1.`·`a)`·`(i)` 목록 번호와 제목 있는 조항 변화 없음",
+   "checks": [
+    [
+     "list_numbers_unchanged",
+     {}
+    ]
+   ]
+  }
+ ],
+ "verdicts": {
+  "BASE": [
+   [
+    "VA_Pt3_Ch10",
+    "1",
+    "Pass",
+    "`Part 3 Structure` level 1 / `Chapter 10 Additional rules` level 2"
+   ],
+   [
+    "VA_Pt3_Ch10",
+    "1",
+    "Fail",
+    "Part·Chapter가 다른 청크 (c-part / c-ch)"
+   ],
+   [
+    "VA_Pt3_Ch10",
+    "5",
+    "Pass",
+    "`Section` level 3 / `2` level 4 / `2.1` level 5"
+   ],
+   [
+    "VA_Pt3_Ch10",
+    "전체",
+    "검토 필요",
+    "헤딩·toc 행 없는 점 번호 조항 후보 1건: `2.2.4` / 목록 번호(`1.` `a)` `(i)`) 헤딩 없음"
+   ],
+   [
+    "VA_Pt4_Ch2",
+    "3",
+    "Pass",
+    "`1.1 Introduction` 표 마지막 행, item_label: table, is_toc: true, 별도 text 청크 없음"
+   ],
+   [
+    "VA_Pt4_Ch2",
+    "전체",
+    "확인됨",
+    "Part·Chapter·Section·조항 level 규칙 일치 (6행) / 헤딩·toc 행 없는 점 번호 조항 후보 1건: `2.2.4`"
+   ],
+   [
+    "VA_Pt4_Ch2",
+    "1",
+    "Fail",
+    "Part·Chapter가 다른 청크 (c-part / c-ch)"
+   ],
+   [
+    "VA_Pt4_Ch6",
+    "전체",
+    "검토 필요",
+    "헤딩·toc 행 없는 점 번호 조항 후보 1건: `2.2.4` / 목록 번호(`1.` `a)` `(i)`) 헤딩 없음"
+   ],
+   [
+    "VA_Pt4_Ch6",
+    "1",
+    "Fail",
+    "Part·Chapter가 다른 청크 (c-part / c-ch)"
+   ],
+   [
+    "VA_Pt4_Ch6",
+    "전체",
+    "Pass",
+    "level 7 이상 헤딩 없음"
+   ],
+   [
+    "VA_Pt4_Ch6",
+    "4",
+    "재현 안 됨",
+    "4쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VA_Pt4_Ch8",
+    "6",
+    "Fail",
+    "6쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VA_Pt4_Ch8",
+    "전체",
+    "확인됨",
+    "Part·Chapter·Section·조항 level 규칙 일치 (6행) / 헤딩·toc 행 없는 점 번호 조항 후보 1건: `2.2.4`"
+   ],
+   [
+    "VA_Pt4_Ch8",
+    "1",
+    "Fail",
+    "Part·Chapter가 다른 청크 (c-part / c-ch)"
+   ],
+   [
+    "VA_Pt4_Ch9",
+    "전체",
+    "검토 필요",
+    "Part·Chapter·Section·조항 level 규칙 일치 (6행) / 헤딩·toc 행 없는 점 번호 조항 후보 1건: `2.2.4`"
+   ],
+   [
+    "VA_Pt4_Ch9",
+    "1",
+    "Fail",
+    "Part·Chapter가 다른 청크 (c-part / c-ch)"
+   ],
+   [
+    "VA_Pt6_Ch2",
+    "8",
+    "확인됨",
+    "8쪽 없음 (파싱 결과에 해당 쪽 청크 없음) / level 7 이상 헤딩 없음"
+   ],
+   [
+    "VA_Pt6_Ch2",
+    "전체",
+    "Pass",
+    "Part·Chapter·Section·조항 level 규칙 일치 (6행)"
+   ],
+   [
+    "VA_Pt6_Ch2",
+    "1",
+    "Fail",
+    "Part·Chapter가 다른 청크 (c-part / c-ch)"
+   ],
+   [
+    "VA_Pt7_Ch2",
+    "전체",
+    "검토 필요",
+    "Part·Chapter·Section·조항 level 규칙 일치 (6행) / 헤딩·toc 행 없는 점 번호 조항 후보 1건: `2.2.4`"
+   ],
+   [
+    "VA_Pt7_Ch2",
+    "1",
+    "Fail",
+    "Part·Chapter가 다른 청크 (c-part / c-ch)"
+   ],
+   [
+    "VB_PartB",
+    "2~3",
+    "Pass",
+    "2~3쪽 toc 행 없음"
+   ],
+   [
+    "VB_PartB",
+    "12",
+    "재현 안 됨",
+    "12쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VB_PartF",
+    "2~3",
+    "Pass",
+    "2~3쪽 toc 행 없음"
+   ],
+   [
+    "VB_PartF",
+    "2",
+    "확인됨",
+    "2쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VB_PartF",
+    "20, 22",
+    "Fail",
+    "20쪽 없음 (파싱 결과에 해당 쪽 청크 없음) / 22쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VB_PartF",
+    "5, 14",
+    "재현 안 됨",
+    "`3 Example section` headers에 없음 (5쪽) / 14쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VB_PartF",
+    "30",
+    "확인됨",
+    "toc 행 level 기록 (30쪽 toc 0행)"
+   ],
+   [
+    "VB_PartF",
+    "9",
+    "개발 확인 필요",
+    "9쪽 없음 (파싱 결과에 해당 쪽 청크 없음) / 9쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-3",
+    "11",
+    "Fail",
+    "11쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-3",
+    "15",
+    "Fail",
+    "15쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-3",
+    "9",
+    "재현 안 됨",
+    "9쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-3",
+    "21",
+    "재현 안 됨",
+    "21쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-4",
+    "29",
+    "Pass",
+    "29쪽 headers = ['Part 4 Systems and Equipment', 'Chapter 6 Pipe Systems', 'Section 2 Metal Pipes', '4-6-2'], 머리말 헤딩·toc 행 없음, 본문 첫 문단 유지"
+   ],
+   [
+    "VC_part-4",
+    "29",
+    "Fail",
+    "toc 행 없음: `5.13`, `7.1`"
+   ],
+   [
+    "VC_part-4",
+    "30",
+    "Fail",
+    "30쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-4",
+    "29",
+    "확인됨",
+    "toc chapter 값 기록 (29쪽 toc 0행)"
+   ],
+   [
+    "VC_part-5c1",
+    "12~13",
+    "Fail",
+    "12쪽 없음 (파싱 결과에 해당 쪽 청크 없음) / 13쪽 없음 (파싱 결과에 해당 쪽 청크 없음) / 12~13쪽 없음 (파싱 결과에 해당 쪽 청크 없음) / 12~13쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-5c1",
+    "7",
+    "검토 필요",
+    "첨자 text 중복 여부 확인 (7쪽 toc 0행)"
+   ],
+   [
+    "VC_part-5c1",
+    "10",
+    "재현 안 됨",
+    "10쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-5c1",
+    "본문",
+    "Pass",
+    "목록 번호(`1.` `a)` `(i)`) 헤딩 없음"
+   ]
+  ],
+  "empty_toc": [
+   [
+    "VA_Pt3_Ch10",
+    "1",
+    "Fail",
+    "`Part 3 Structure` 헤딩·toc 행 없음 (1쪽) — text 청크 본문에 있음 / `Chapter 10 Additional rules` 헤딩·toc 행 없음 (1쪽) — text 청크 본문에 있음"
+   ],
+   [
+    "VA_Pt3_Ch10",
+    "1",
+    "검토 필요",
+    "표지 Part·Chapter 헤딩 toc 행 없음"
+   ],
+   [
+    "VA_Pt3_Ch10",
+    "5",
+    "Fail",
+    "`Section` 헤딩·toc 행 없음 (5쪽) — text 청크 본문에 있음 / `2` 헤딩·toc 행 없음 (5쪽) — text 청크 본문에 있음 / `2.1` 헤딩·toc 행 없음 (5쪽) — text 청크 본문에 있음"
+   ],
+   [
+    "VA_Pt3_Ch10",
+    "전체",
+    "검토 필요",
+    "헤딩·toc 행 없는 점 번호 조항 후보 2건: `2.1`, `2.2.4` / 목록 번호(`1.` `a)` `(i)`) 헤딩 없음"
+   ],
+   [
+    "VA_Pt4_Ch2",
+    "3",
+    "Pass",
+    "`1.1 Introduction` 표 마지막 행, item_label: table, is_toc: true, 별도 text 청크 없음"
+   ],
+   [
+    "VA_Pt4_Ch2",
+    "전체",
+    "확인됨",
+    "level 규칙을 적용할 toc 행 없음 / 헤딩·toc 행 없는 점 번호 조항 후보 2건: `2.1`, `2.2.4`"
+   ],
+   [
+    "VA_Pt4_Ch2",
+    "1",
+    "검토 필요",
+    "표지 Part·Chapter 헤딩 toc 행 없음"
+   ],
+   [
+    "VA_Pt4_Ch6",
+    "전체",
+    "검토 필요",
+    "헤딩·toc 행 없는 점 번호 조항 후보 2건: `2.1`, `2.2.4` / 목록 번호(`1.` `a)` `(i)`) 헤딩 없음"
+   ],
+   [
+    "VA_Pt4_Ch6",
+    "1",
+    "검토 필요",
+    "표지 Part·Chapter 헤딩 toc 행 없음"
+   ],
+   [
+    "VA_Pt4_Ch6",
+    "전체",
+    "Pass",
+    "level 7 이상 헤딩 없음"
+   ],
+   [
+    "VA_Pt4_Ch6",
+    "4",
+    "재현 안 됨",
+    "4쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VA_Pt4_Ch8",
+    "6",
+    "Fail",
+    "6쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VA_Pt4_Ch8",
+    "전체",
+    "확인됨",
+    "level 규칙을 적용할 toc 행 없음 / 헤딩·toc 행 없는 점 번호 조항 후보 2건: `2.1`, `2.2.4`"
+   ],
+   [
+    "VA_Pt4_Ch8",
+    "1",
+    "검토 필요",
+    "표지 Part·Chapter 헤딩 toc 행 없음"
+   ],
+   [
+    "VA_Pt4_Ch9",
+    "전체",
+    "검토 필요",
+    "level 규칙을 적용할 toc 행 없음 / 헤딩·toc 행 없는 점 번호 조항 후보 2건: `2.1`, `2.2.4`"
+   ],
+   [
+    "VA_Pt4_Ch9",
+    "1",
+    "검토 필요",
+    "표지 Part·Chapter 헤딩 toc 행 없음"
+   ],
+   [
+    "VA_Pt6_Ch2",
+    "8",
+    "확인됨",
+    "8쪽 없음 (파싱 결과에 해당 쪽 청크 없음) / level 7 이상 헤딩 없음"
+   ],
+   [
+    "VA_Pt6_Ch2",
+    "전체",
+    "검토 필요",
+    "level 규칙을 적용할 toc 행 없음"
+   ],
+   [
+    "VA_Pt6_Ch2",
+    "1",
+    "검토 필요",
+    "표지 Part·Chapter 헤딩 toc 행 없음"
+   ],
+   [
+    "VA_Pt7_Ch2",
+    "전체",
+    "검토 필요",
+    "level 규칙을 적용할 toc 행 없음 / 헤딩·toc 행 없는 점 번호 조항 후보 2건: `2.1`, `2.2.4`"
+   ],
+   [
+    "VA_Pt7_Ch2",
+    "1",
+    "검토 필요",
+    "표지 Part·Chapter 헤딩 toc 행 없음"
+   ],
+   [
+    "VB_PartB",
+    "2~3",
+    "Pass",
+    "2~3쪽 toc 행 없음"
+   ],
+   [
+    "VB_PartB",
+    "12",
+    "재현 안 됨",
+    "12쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VB_PartF",
+    "2~3",
+    "Pass",
+    "2~3쪽 toc 행 없음"
+   ],
+   [
+    "VB_PartF",
+    "2",
+    "확인됨",
+    "2쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VB_PartF",
+    "20, 22",
+    "Fail",
+    "20쪽 없음 (파싱 결과에 해당 쪽 청크 없음) / 22쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VB_PartF",
+    "5, 14",
+    "재현 안 됨",
+    "`3 Example section` headers에 없음 (5쪽) / 14쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VB_PartF",
+    "30",
+    "확인됨",
+    "toc 행 level 기록 (30쪽 toc 0행)"
+   ],
+   [
+    "VB_PartF",
+    "9",
+    "개발 확인 필요",
+    "9쪽 없음 (파싱 결과에 해당 쪽 청크 없음) / 9쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-3",
+    "11",
+    "Fail",
+    "11쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-3",
+    "15",
+    "Fail",
+    "15쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-3",
+    "9",
+    "재현 안 됨",
+    "9쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-3",
+    "21",
+    "재현 안 됨",
+    "21쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-4",
+    "29",
+    "Pass",
+    "29쪽 headers = ['Part 4 Systems and Equipment', 'Chapter 6 Pipe Systems', 'Section 2 Metal Pipes', '4-6-2'], 머리말 헤딩·toc 행 없음, 본문 첫 문단 유지"
+   ],
+   [
+    "VC_part-4",
+    "29",
+    "Fail",
+    "toc 행 없음: `5.13`, `7.1`"
+   ],
+   [
+    "VC_part-4",
+    "30",
+    "Fail",
+    "30쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-4",
+    "29",
+    "확인됨",
+    "toc chapter 값 기록 (29쪽 toc 0행)"
+   ],
+   [
+    "VC_part-5c1",
+    "12~13",
+    "Fail",
+    "12쪽 없음 (파싱 결과에 해당 쪽 청크 없음) / 13쪽 없음 (파싱 결과에 해당 쪽 청크 없음) / 12~13쪽 없음 (파싱 결과에 해당 쪽 청크 없음) / 12~13쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-5c1",
+    "7",
+    "검토 필요",
+    "첨자 text 중복 여부 확인 (7쪽 toc 0행)"
+   ],
+   [
+    "VC_part-5c1",
+    "10",
+    "재현 안 됨",
+    "10쪽 없음 (파싱 결과에 해당 쪽 청크 없음)"
+   ],
+   [
+    "VC_part-5c1",
+    "본문",
+    "Pass",
+    "목록 번호(`1.` `a)` `(i)`) 헤딩 없음"
+   ]
+  ]
+ }
+}

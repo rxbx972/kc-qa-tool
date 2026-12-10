@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+httpx
+openpyxl
+python-dotenv
+python-multipart
+pytest
+itsdangerous
+pypdf
