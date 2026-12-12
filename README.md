@@ -4,7 +4,7 @@
 
 ## KC란
 
-KC(Knowledge Compiler)는 크라우드웍스의 [Alpy Knowledge Compiler](https://crowdworks.blog/alpy_knowledge_compiler/)입니다. PDF 같은 비정형 문서를 AI가 바로 쓸 수 있는 데이터(AI-Ready 데이터)로 바꿔 줍니다. 결과는 헤딩·본문·표를 청크로 나누고 목차(toc)와 쪽별 머리말 정보를 붙인 `refined.json`과, 같은 내용을 읽기 쉽게 정리한 `refined.md`입니다.
+KC(Knowledge Compiler)는 PDF 같은 비정형 문서를 AI가 바로 쓸 수 있는 데이터(AI-Ready 데이터)로 바꿔 줍니다. 결과는 헤딩·본문·표를 청크로 나누고 목차와 쪽별 머리말 정보를 붙인 `refined.json`과, 같은 내용을 읽기 쉽게 정리한 `refined.md`입니다.
 
 이 도구는 KC가 문서를 올바르게 구조화했는지(헤딩 level, 목차 행, 머리말, 표 등)를 미리 정한 기대 결과와 비교해 확인합니다.
 
